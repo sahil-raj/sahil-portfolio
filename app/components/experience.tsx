@@ -1,14 +1,14 @@
 import Image from "next/image"
 import { experience } from "../data/portfolio"
-import ExperienceList from "../experience-list"
+import ExpandableList from "./expandable-list"
 
 export default function Experience() {
   return (
     <section id="experience" aria-labelledby="experience-heading">
       <h2 id="experience-heading">
-        <span aria-hidden="true">01 /</span> Experience
+        <span aria-hidden="true">02 /</span> Experience
       </h2>
-      <ExperienceList>
+      <ExpandableList id="experience" initialCount={2} itemName="experience">
         {experience.map((job) => (
           <article className="job" key={`${job.company}-${job.startDate}`}>
             <Image className="company-logo" src={job.logo} alt="" width={36} height={36} unoptimized />
@@ -25,7 +25,7 @@ export default function Experience() {
             </div>
           </article>
         ))}
-      </ExperienceList>
+      </ExpandableList>
     </section>
   )
 }

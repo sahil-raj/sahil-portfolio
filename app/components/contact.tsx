@@ -1,18 +1,11 @@
 import { profile } from "../data/portfolio"
-
-function Arrow() {
-  return (
-    <svg viewBox="0 0 16 16" aria-hidden="true">
-      <path d="M3.5 12.5 12.5 3.5m-7.5 0h7.5V11" />
-    </svg>
-  )
-}
+import Arrow from "./arrow"
 
 export default function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-heading">
       <h2 id="contact-heading">
-        <span aria-hidden="true">02 /</span> Connect
+        <span aria-hidden="true">03 /</span> Connect
       </h2>
       <p>Tell me what you’re building, or just say hello.</p>
       <div className="contact-links">
