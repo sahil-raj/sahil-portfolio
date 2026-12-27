@@ -1,16 +1,17 @@
 import { profile } from "../data/portfolio"
+import NavigationLink from "./navigation-link"
 import ThemeToggle from "./theme-toggle"
 
 export default function Navigation() {
   return (
     <header className="masthead">
-      <a className="wordmark" href="#home">
+      <NavigationLink className="wordmark" section="home">
         SR.<span className="sr-only"> {profile.name}, home</span>
-      </a>
+      </NavigationLink>
       <nav aria-label="Main">
-        <a href="#listening">music</a>
-        <a href="#experience">work</a>
-        <a href="#contact">contact</a>
+        <NavigationLink section="listening">music</NavigationLink>
+        <NavigationLink section="experience">work</NavigationLink>
+        <NavigationLink section="contact">contact</NavigationLink>
         <ThemeToggle />
       </nav>
     </header>

@@ -1,5 +1,6 @@
 "use client"
 
+import posthog from "posthog-js"
 import { useEffect } from "react"
 
 function updateBrowserColor() {
@@ -21,6 +22,7 @@ export default function ThemeToggle() {
 
     root.dataset.theme = isDark ? "light" : "dark"
     updateBrowserColor()
+    posthog.capture("theme_toggled", { theme: root.dataset.theme })
     try {
       localStorage.setItem("theme", root.dataset.theme)
     } catch {

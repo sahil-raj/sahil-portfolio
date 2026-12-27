@@ -1,5 +1,6 @@
 "use client"
 
+import posthog from "posthog-js"
 import { Children, type ReactNode, useState } from "react"
 
 type ExpandableListProps = {
@@ -26,7 +27,10 @@ export default function ExpandableList({ id, initialCount, itemName, children }:
           type="button"
           aria-expanded={showAll}
           aria-controls={listId}
-          onClick={() => setShowAll((current) => !current)}
+          onClick={() => {
+            posthog.capture("list_expansion_toggled", { list_name: id, expanded: !showAll })
+            setShowAll(!showAll)
+          }}
         >
           {showAll ? "Show less" : `Show ${remaining} more ${itemName}${remaining === 1 ? "" : "s"}`}
           <svg viewBox="0 0 16 16" aria-hidden="true">
