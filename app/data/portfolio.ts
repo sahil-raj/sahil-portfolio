@@ -56,5 +56,6 @@ export const profile = {
   socials: [
     { label: "LinkedIn", href: "https://linkedin.com/in/sahil-raj-in" },
     { label: "GitHub", href: "https://github.com/sahil-raj" },
+    { label: "Twitter (X)", href: "https://x.com/sahilrajx" },
   ],
 }

@@ -94,7 +94,7 @@ export default function Listening() {
       {activity && activity.recent.length > 0 && (
         <>
           <h3>Recently played</h3>
-          <ExpandableList id="track" initialCount={3} itemName="track">
+          <ExpandableList id="track" initialCount={1} itemName="track">
             {activity.recent.map((track, index) => (
               <Track key={`${index}:${track.url}`} song={track} />
             ))}

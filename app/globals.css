@@ -192,7 +192,7 @@ a,
 }
 
 h1 {
-  font-size: clamp(2.5rem, 7.6vw, 3.5rem);
+  font-size: clamp(3rem, 10vw, 4.5rem);
   font-weight: 600;
   line-height: 1.25;
   letter-spacing: -0.045em;
@@ -404,13 +404,6 @@ h2 span {
   margin-top: 0.25rem;
   border-radius: 7px;
   object-fit: contain;
-  filter: grayscale(1);
-}
-
-@media (hover: hover) {
-  .job:hover .company-logo {
-    filter: grayscale(0);
-  }
 }
 
 .job-heading {
@@ -558,6 +551,12 @@ footer svg {
   }
 }
 
+@media (max-width: 21rem) {
+  .social-links {
+    column-gap: 0.75rem;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   @keyframes equalize {
     0%, 100% { transform: scaleY(0.25); }
@@ -582,10 +581,6 @@ footer svg {
 
   a svg {
     transition: transform 150ms, color 150ms;
-  }
-
-  .company-logo {
-    transition: filter 200ms;
   }
 
   .track:hover svg,
