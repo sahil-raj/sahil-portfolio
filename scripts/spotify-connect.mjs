@@ -1,6 +1,6 @@
 import { randomBytes } from "node:crypto"
 import { createServer } from "node:http"
-import { requestToken, saveRefreshToken } from "../app/api/spotify/credentials.mjs"
+import { requestToken, saveRefreshToken } from "../app/lib/spotify/auth.mjs"
 
 const { SPOTIFY_CLIENT_ID: clientId, SPOTIFY_CLIENT_SECRET: clientSecret } = process.env
 const redirect = "http://127.0.0.1:8888/callback"

@@ -11,6 +11,6 @@ The Listening section uses Spotify's [playback state](https://developer.spotify.
 
 For hosting, set all three values as server-only environment variables on the Node.js deployment and redeploy. Never use `NEXT_PUBLIC_` or commit `.env`. Development saves rotated refresh tokens in `.env`. A production process can only retain a replacement in memory. Reconnect and update your hosted secrets if the token rotates or expires (currently after 180 days).
 
-Existing local PKCE credentials in `~/.config/sahil-portfolio/spotify.env` still work until you configure a client secret. Authorize again when switching flows. After verifying the new setup, remove the old file.
+The app requires all three environment variables. The UI imports only the types in `app/types/spotify.ts`. The modules in `app/lib/spotify` are marked `server-only`; use the npm command above so the standalone sign-in helper runs with the server condition enabled.
 
 The browser checks for updates every 30 seconds while the tab is visible. The server skips local files, ads and podcasts, and hides activity during a reported Private Session. Spotify's recent history doesn't identify individual private plays. To disconnect, [revoke app access](https://www.spotify.com/account/apps/), remove the credentials and restart the server.

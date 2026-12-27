@@ -2,7 +2,7 @@
 
 import Image from "next/image"
 import { useEffect, useState } from "react"
-import type { ListeningData, Song } from "../api/spotify/route"
+import type { ListeningData, Song } from "../types/spotify"
 import Arrow from "./arrow"
 import ExpandableList from "./expandable-list"
 
