@@ -224,8 +224,7 @@ h1 {
   color: var(--muted);
 }
 
-.byline span,
-.role [aria-hidden] {
+.byline span {
   margin-inline: 0.25em;
 }
 
@@ -270,8 +269,31 @@ h2 span {
   color: var(--muted);
 }
 
-article + article {
-  margin-top: 2rem;
+#experience {
+  --job-indent: clamp(3rem, 7vw, 3.25rem);
+}
+
+.experience-list {
+  display: grid;
+  gap: 2rem;
+}
+
+.job {
+  display: grid;
+  grid-template-columns: var(--job-indent) minmax(0, 1fr);
+}
+
+.company-logo {
+  margin-top: 0.25rem;
+  border-radius: 7px;
+  object-fit: contain;
+  filter: grayscale(1);
+}
+
+@media (hover: hover) {
+  .job:hover .company-logo {
+    filter: grayscale(0);
+  }
 }
 
 .job-heading {
@@ -305,6 +327,11 @@ h3 {
   margin-top: 0.15rem;
 }
 
+.job-type {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
 .description {
   margin-top: 0.75rem;
   color: var(--muted);
@@ -312,10 +339,15 @@ h3 {
 }
 
 .experience-more {
-  margin-top: 1rem;
+  margin: 1.25rem 0 -0.625rem var(--job-indent);
+  gap: 0.5em;
   font-size: 0.9375rem;
   text-decoration: underline var(--underline);
   text-underline-offset: 0.28em;
+}
+
+.experience-more[aria-expanded="true"] svg {
+  transform: rotate(180deg);
 }
 
 .contact-links,
@@ -384,12 +416,9 @@ footer svg {
     font-size: 0.75rem;
   }
 
-  .role [aria-hidden] {
-    display: none;
-  }
-
-  .role span:last-child {
-    display: block;
+  .job-heading {
+    flex-direction: column;
+    gap: 0.125rem;
   }
 }
 
@@ -406,6 +435,10 @@ footer svg {
 
   a svg {
     transition: transform 150ms, color 150ms;
+  }
+
+  .company-logo {
+    transition: filter 200ms;
   }
 
   .contact-links a:hover svg {

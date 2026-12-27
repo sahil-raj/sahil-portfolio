@@ -1,3 +1,4 @@
+import Image from "next/image"
 import { experience } from "../data/portfolio"
 import ExperienceList from "../experience-list"
 
@@ -9,15 +10,19 @@ export default function Experience() {
       </h2>
       <ExperienceList>
         {experience.map((job) => (
-          <article key={`${job.company}-${job.period}`}>
-            <div className="job-heading">
-              <h3>{job.company}</h3>
-              <span className="period" data-current={job.period === "Present"}>{job.period}</span>
+          <article className="job" key={`${job.company}-${job.startDate}`}>
+            <Image className="company-logo" src={job.logo} alt="" width={36} height={36} unoptimized />
+            <div>
+              <div className="job-heading">
+                <h3>{job.company}</h3>
+                <span className="period" data-current={job.endDate === "Present"}>
+                  {job.startDate} – {job.endDate}
+                </span>
+              </div>
+              <p className="role">{job.role}</p>
+              <p className="job-type">{job.type}</p>
+              {job.description && <p className="description">{job.description}</p>}
             </div>
-            <p className="role">
-              {job.role} <span aria-hidden="true">·</span> <span>{job.discipline}</span>
-            </p>
-            <p className="description">{job.description}</p>
           </article>
         ))}
       </ExperienceList>

@@ -2,11 +2,52 @@ export const currentRole = {
   company: "Wells Fargo",
   role: "Technology Program Analyst",
   discipline: "Software Engineering",
-  period: "Present",
-  description: "I bring engineers and program teams together to plan and deliver software projects.",
+  type: "Full-time",
+  startDate: "Aug 2026",
+  endDate: "Present",
+  logo: "/logos/wells-fargo.png",
+  description: "", // Add a description here when ready. Empty descriptions stay hidden.
 }
 
-export const experience = [currentRole]
+export const experience = [
+  currentRole,
+  {
+    company: "Target",
+    role: "Software Product Developer Intern",
+    type: "Internship",
+    startDate: "Feb 2026",
+    endDate: "Jul 2026",
+    logo: "/logos/target.png",
+    description: "",
+  },
+  {
+    company: "Aquera",
+    role: "Backend Engineer Intern",
+    type: "Internship",
+    startDate: "Nov 2025",
+    endDate: "Feb 2026",
+    logo: "/logos/aquera.png",
+    description: "",
+  },
+  {
+    company: "Poster.fun",
+    role: "Full Stack Engineer Intern",
+    type: "Internship",
+    startDate: "Feb 2025",
+    endDate: "Oct 2025",
+    logo: "/logos/poster.png",
+    description: "",
+  },
+  {
+    company: "Superboard.xyz",
+    role: "Frontend Engineer Intern",
+    type: "Internship",
+    startDate: "Nov 2024",
+    endDate: "Jan 2025",
+    logo: "/logos/superboard.png",
+    description: "",
+  },
+]
 
 export const profile = {
   name: "Sahil Raj",
