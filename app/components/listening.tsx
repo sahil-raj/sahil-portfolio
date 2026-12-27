@@ -1,14 +1,23 @@
 "use client"
 
 import Image from "next/image"
+import posthog from "posthog-js"
 import { useEffect, useState } from "react"
 import type { ListeningData, Song } from "../types/spotify"
 import Arrow from "./arrow"
 import ExpandableList from "./expandable-list"
 
-function Track({ song }: { song: Song }) {
+function Track({ song, source }: { song: Song; source: "now_playing" | "recently_played" }) {
   return (
-    <a className="track" href={song.url} target="_blank" rel="noopener noreferrer">
+    <a
+      className="track"
+      href={song.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={() =>
+        posthog.capture("track_opened", { source, track_title: song.title, track_artist: song.artist })
+      }
+    >
       {song.cover && (
         <Image src={song.cover} width={44} height={44} alt="" unoptimized referrerPolicy="no-referrer" />
       )}
@@ -88,7 +97,7 @@ export default function Listening() {
               <span />
             </span>
           </h3>
-          <Track song={activity.nowPlaying} />
+          <Track song={activity.nowPlaying} source="now_playing" />
         </div>
       )}
       {activity && activity.recent.length > 0 && (
@@ -96,7 +105,7 @@ export default function Listening() {
           <h3>Recently played</h3>
           <ExpandableList id="track" initialCount={1} itemName="track">
             {activity.recent.map((track, index) => (
-              <Track key={`${index}:${track.url}`} song={track} />
+              <Track key={`${index}:${track.url}`} song={track} source="recently_played" />
             ))}
           </ExpandableList>
         </>
